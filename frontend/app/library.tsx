@@ -20,7 +20,7 @@ const captions: Obj = {
   role_title: "Role",
   start_date: "Start date",
   end_date: "End date",
-  repo_url: "Repository URL",
+  repo_url: "GitHub link",
   profile_name: "Profile label",
   full_name: "Full name",
   email: "Email",
@@ -60,6 +60,7 @@ function field(
         role_title: "Backend Engineer",
         start_date: "Jan 2023",
         end_date: "Present",
+        repo_url: "https://github.com/your-name/project",
         values: "Comma-separated items",
       } as Obj
     )[k],
@@ -253,6 +254,12 @@ export function ProjectForm({
             <option value="professional">Professional</option>
             <option value="personal">Personal</option>
           </select>
+          {p.project_type === "professional" && (
+            <small>
+              Shows your job on the resume. To add a GitHub link, choose
+              Personal.
+            </small>
+          )}
         </label>
       )}
       {["project_name", "description", "impact"].map((k) =>
